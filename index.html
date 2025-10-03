@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dice Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: #222;
+      padding: 50px 60px;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+      text-align: center;
+      width: 800px;
+      color: #fff;
+      position: relative;
+    }
+    h1 {
+      margin-bottom: 32px;
+      font-size: 2.8em;
+      letter-spacing: 2px;
+      color: #00ffd0;
+      text-shadow: 0 2px 8px #000;
+    }
+    .scores {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .player {
+      width: 40%;
+      padding: 30px 20px;
+      border-radius: 16px;
+      background: #333;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      transition: background 0.3s;
+      font-size: 1.5em;
+    }
+    .active {
+      background: #00ffd0;
+      color: #222;
+      font-weight: bold;
+      box-shadow: 0 0 24px #00ffd0;
+    }
+    .winner {
+      background: #2ecc40 !important;
+      color: #fff !important;
+      box-shadow: 0 0 32px #2ecc40;
+    }
+    .buttons {
+      margin: 32px 0 16px 0;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+    button {
+      margin: 0;
+      padding: 18px 40px;
+      font-size: 1.3em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #00ffd0 0%, #00bfff 100%);
+      color: #222;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #00ffd0;
+      transition: background 0.2s, color 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #00bfff 0%, #00ffd0 100%);
+      color: #fff;
+    }
+    #dice {
+      width: 180px;
+      margin: 0 40px;
+      box-shadow: 0 2px 16px #00ffd0;
+      border-radius: 16px;
+      background: #222;
+      padding: 12px;
+    }
+    #winner-message {
+      font-size: 2em;
+      color: #2ecc40;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 8px #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>🎲 Dice Game</h1>
+    <div class="scores" style="align-items: center;">
+      <div id="player-0" class="player active">
+        <h2>Player 1</h2>
+        <p>Total Score: <span id="score-0">0</span></p>
+        <p>Current: <span id="current-0">0</span></p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 25%; min-width: 220px;">
+        <img id="dice" src="./img/idle dice .png" alt="Dice" style="width: 180px; margin: 0;" />
+      </div>
+      <div id="player-1" class="player">
+        <h2>Player 2</h2>
+        <p>Total Score: <span id="score-1">0</span></p>
+        <p>Current: <span id="current-1">0</span></p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="roll-btn">Roll Dice</button>
+      <button id="hold-btn">Hold</button>
+      <button id="reset-btn">Reset Game</button>
+    </div>
+
+  <div id="winner-message" style="font-size: 1.5em; color: #219150; margin-bottom: 10px;"></div>
+  </div>
+
+  <!-- Link to external JS file -->
+  <script src="script.js"></script>
+</body>
+</html>
